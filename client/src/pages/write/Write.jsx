@@ -1,4 +1,5 @@
 import { useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./write.css";
 import axios from "axios";
 import SyncLoader from "react-spinners/SyncLoader";
@@ -12,6 +13,7 @@ export default function Write() {
     const [categories, setCategories] = useState([]);
     const [photo, setPhoto] = useState("");
     const { user } = useContext(Context);
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -36,8 +38,11 @@ export default function Write() {
 
         try {
             const res = await axios.post(process.env.REACT_APP_BASE_URL+"/api/posts", newPost);
-            window.location.replace("/post/" + res.data._id);
-        } catch (err) {}
+            // Use React Router navigation instead of window.location.replace
+            navigate("/post/" + res.data._id);
+        } catch (err) {
+            console.error("Error creating post:", err);
+        }
     };
 
     useEffect(() => {

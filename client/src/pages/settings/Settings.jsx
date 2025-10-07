@@ -1,6 +1,7 @@
 import "./settings.css";
 import Sidebar from "../../components/sidebar/Sidebar";
 import { useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Context } from "../../context/Context";
 import SyncLoader from "react-spinners/SyncLoader";
 import axios from "axios";
@@ -17,6 +18,7 @@ export default function Settings() {
     const [success, setSuccess] = useState(false);
 
     const { user, dispatch } = useContext(Context);
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -73,8 +75,9 @@ export default function Settings() {
         await axios.delete(process.env.REACT_APP_BASE_URL+`/api/users/${user._id}`, {
             data: { userId: user._id },
         });
-            window.location.replace("/");
             dispatch({ type: "LOGOUT" });
+            // Use React Router navigation instead of window.location.replace
+            navigate("/");
         } catch (error) {}
     };
 

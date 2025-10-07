@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useContext, useEffect, useState } from "react";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { Context } from "../../context/Context";
 import SyncLoader from "react-spinners/SyncLoader";
@@ -8,6 +8,7 @@ import './individualPost.css';
 
 export default function IndividualPost() {
     const location = useLocation();
+    const navigate = useNavigate();
     const path = location.pathname.split("/")[2];
     const { user } = useContext(Context);
     const [loading, setLoading] = useState(false);
@@ -46,8 +47,11 @@ export default function IndividualPost() {
         await axios.delete(process.env.REACT_APP_BASE_URL+`/api/posts/${post._id}`, {
             data: { username: user.username },
         });
-        window.location.replace("/");
-        } catch (err) {}
+        // Use React Router navigation instead of window.location.replace
+        navigate("/");
+        } catch (err) {
+            console.error("Error deleting post:", err);
+        }
     };
 
     const handleUpdate = async () => {
@@ -58,7 +62,11 @@ export default function IndividualPost() {
                 desc,
             });
             setUpdateMode(false)
-        } catch (err) {}
+            // Refresh the post data after update
+            window.location.reload();
+        } catch (err) {
+            console.error("Error updating post:", err);
+        }
     };
 
     return (

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import SyncLoader from "react-spinners/SyncLoader";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -11,13 +12,11 @@ export default function Register() {
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
- 
+    const navigate = useNavigate();
 
-  
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        
         try {
             const res = await axios.post(process.env.REACT_APP_BASE_URL+"/api/auth/register", {
                 fullname,
@@ -27,14 +26,15 @@ export default function Register() {
             });
             console.log(res.data)
             
-                toast.success("Registration successful!", {
-                  autoClose: 3000, 
-                  position: "top-center"
-                });
-              
-                setTimeout(() => {
-                  window.location.replace("/login");
-                }, 3000); 
+            toast.success("Registration successful!", {
+              autoClose: 3000, 
+              position: "top-center"
+            });
+          
+            setTimeout(() => {
+              // Use React Router navigation instead of window.location.replace
+              navigate("/login");
+            }, 3000); 
             
             console.log(res)
         } catch (err) {
@@ -44,7 +44,8 @@ export default function Register() {
                 position: "top-center"
             });
             setTimeout(() => {
-                window.location.replace("/");
+                // Use React Router navigation instead of window.location.replace
+                navigate("/");
               }, 3000); 
         }
     };
